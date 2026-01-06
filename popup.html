@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYTECH Jiggler</title>
+    <style>
+        :root {
+            --primary-blue: #241EC5;
+            --dark-blue-1: #020316;
+            --dark-blue-2: #070F3C;
+            --dark-blue-3: #333F6C;
+            --sand-color: #C6B599;
+            --success-green: #10B981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 380px;
+            min-height: 480px;
+            background: linear-gradient(to bottom, var(--dark-blue-1), var(--dark-blue-2) 30%, var(--dark-blue-3) 70%, var(--sand-color));
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* Glass morphism card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* Mode Selector (NUEVO) */
+        .mode-selector {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 15px;
+        }
+
+        .mode-option {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            color: rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .mode-option.selected {
+            background: var(--primary-blue);
+            color: white;
+            box-shadow: 0 2px 10px rgba(36, 30, 197, 0.4);
+        }
+
+        /* Status Section */
+        .status-section {
+            padding: 20px;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .status-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ef4444;
+            transition: all 0.3s ease;
+        }
+
+        .status-dot.active {
+            background: #10b981;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+        }
+
+        .status-text {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary-blue);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 26px;
+            height: 26px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(30px);
+        }
+
+        .description {
+            font-size: 12px;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+
+        .footer {
+            padding: 15px;
+            font-size: 10px;
+            text-align: center;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header glass-card">
+            <div class="logo"><img src="logo.png" alt="Logo"></div>
+            <div class="title">GYTECH Jiggler</div>
+            <p class="subtitle">Selector de Alcance</p>
+        </div>
+
+        <div class="glass-card">
+            <div class="status-section">
+                <div class="mode-selector">
+                    <div class="mode-option selected" id="modeCurrent" data-mode="current">🎯 ESTA PESTAÑA</div>
+                    <div class="mode-option" id="modeAll" data-mode="all">🌐 TODAS</div>
+                </div>
+
+                <div class="status-header">
+                    <div class="status-info">
+                        <div class="status-dot" id="statusDot"></div>
+                        <span class="status-text" id="statusText">Inactivo</span>
+                    </div>
+                    <div class="toggle-switch" id="toggleSwitch">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+                <div class="description" id="statusDesc">
+                    Selecciona el modo y activa el interruptor.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">GYTECH Internal Tool v3.1</div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
